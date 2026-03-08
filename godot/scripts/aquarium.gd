@@ -55,8 +55,10 @@ func spawn_fish(type: String, fish_name: String, pos: Vector2) -> Fish:
 	return fish
 
 func _on_right_click(pos: Vector2) -> void:
-	# Right click = drop food
-	drop_food(pos)
+	# Only allow feeding in the top 25% of the tank (water surface)
+	var viewport_height := get_viewport().get_visible_rect().size.y
+	if pos.y <= viewport_height * 0.25:
+		drop_food(pos)
 
 func _on_left_click(pos: Vector2) -> void:
 	# Tap the glass — scares nearby fish

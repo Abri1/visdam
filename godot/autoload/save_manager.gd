@@ -37,9 +37,9 @@ func _create_default_data() -> void:
 			"decorations": [],
 		},
 		"fish": [
-			{"type": "clownfish", "name": "Nemo", "x": 400, "y": 300},
-			{"type": "blue_tang", "name": "Dory", "x": 800, "y": 400},
-			{"type": "goldfish", "name": "Goldie", "x": 600, "y": 500},
+			{"type": "clownfish", "name": "Nemo"},
+			{"type": "blue_tang", "name": "Dory"},
+			{"type": "goldfish", "name": "Goldie"},
 		],
 		"owned_items": {
 			"fish": ["clownfish", "blue_tang", "goldfish"],

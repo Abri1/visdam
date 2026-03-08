@@ -1,13 +1,11 @@
 ; Engine configuration file.
-; It's best edited using the editor UI and not directly,
-; but it can also be edited manually if needed.
 
 [application]
 
 config/name="Desktop Aquarium"
 config/description="Interactive desktop wallpaper - living enclosures for your desktop"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.3", "Forward+")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -20,21 +18,12 @@ InputManager="*res://autoload/input_manager.gd"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=4
-window/size/borderless=true
-window/size/transparent=true
+window/size/mode=0
+window/size/borderless=false
 window/vsync/vsync_mode=1
-window/per_pixel_transparency/allowed=true
-
-[input]
-
-feed_fish={
-"deadzone": 0.5,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(0,0),"global_position":Vector2(0,0),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)]
-}
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
-textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0, 0, 0, 0)
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.02, 0.08, 0.18, 1)
