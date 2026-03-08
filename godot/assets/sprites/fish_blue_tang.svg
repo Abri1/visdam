@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="44" viewBox="0 0 64 44">
+  <!-- Body -->
+  <ellipse cx="28" cy="22" rx="22" ry="16" fill="#1565C0"/>
+  <!-- Dark pattern -->
+  <path d="M12 22 Q20 14 32 16 Q40 18 44 22 Q40 26 32 28 Q20 30 12 22Z" fill="#0D47A1" opacity="0.6"/>
+  <!-- Yellow tail -->
+  <polygon points="50,22 64,10 64,34" fill="#FFD600"/>
+  <!-- Yellow accent -->
+  <path d="M42 14 Q46 12 50 16" stroke="#FFD600" stroke-width="2" fill="none"/>
+  <!-- Eye -->
+  <circle cx="14" cy="19" r="4.5" fill="white"/>
+  <circle cx="13" cy="19" r="2.5" fill="#1a1a2e"/>
+  <circle cx="12" cy="18" r="1" fill="white"/>
+  <!-- Dorsal fin -->
+  <path d="M16 6 Q28 -2 40 6" fill="#1976D2" opacity="0.8"/>
+  <!-- Bottom fin -->
+  <path d="M16 38 Q28 46 40 38" fill="#1976D2" opacity="0.8"/>
+  <!-- Black line -->
+  <path d="M10 22 Q28 16 48 22" stroke="#0a0a1a" stroke-width="1.5" fill="none" opacity="0.4"/>
+</svg>

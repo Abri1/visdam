@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- Deep water gradient -->
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2a4a"/>
+      <stop offset="40%" stop-color="#0d3b66"/>
+      <stop offset="100%" stop-color="#051b2e"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8d7b5e"/>
+      <stop offset="100%" stop-color="#6b5d45"/>
+    </linearGradient>
+  </defs>
+  <!-- Water -->
+  <rect width="1920" height="1080" fill="url(#water)"/>
+  <!-- Light rays from surface -->
+  <polygon points="300,0 500,600 200,600" fill="white" opacity="0.03"/>
+  <polygon points="700,0 850,500 600,500" fill="white" opacity="0.025"/>
+  <polygon points="1200,0 1350,550 1100,550" fill="white" opacity="0.02"/>
+  <polygon points="1500,0 1650,450 1400,450" fill="white" opacity="0.03"/>
+  <!-- Sandy bottom -->
+  <path d="M0 920 Q200 900 400 915 Q600 930 800 910 Q1000 895 1200 920 Q1400 935 1600 910 Q1800 900 1920 920 L1920 1080 L0 1080Z" fill="url(#sand)"/>
+  <!-- Sand texture dots -->
+  <circle cx="100" cy="960" r="2" fill="#7a6b50" opacity="0.4"/>
+  <circle cx="350" cy="950" r="1.5" fill="#7a6b50" opacity="0.3"/>
+  <circle cx="600" cy="945" r="2" fill="#7a6b50" opacity="0.4"/>
+  <circle cx="900" cy="955" r="1.5" fill="#7a6b50" opacity="0.3"/>
+  <circle cx="1200" cy="948" r="2" fill="#7a6b50" opacity="0.4"/>
+  <circle cx="1500" cy="940" r="1.5" fill="#7a6b50" opacity="0.3"/>
+  <circle cx="1800" cy="952" r="2" fill="#7a6b50" opacity="0.35"/>
+  <!-- Rocks -->
+  <ellipse cx="200" cy="940" rx="60" ry="30" fill="#5a5a5a"/>
+  <ellipse cx="180" cy="935" rx="40" ry="22" fill="#6b6b6b"/>
+  <ellipse cx="1700" cy="930" rx="80" ry="35" fill="#505050"/>
+  <ellipse cx="1720" cy="925" rx="50" ry="25" fill="#626262"/>
+  <!-- Plants -->
+  <path d="M400 920 Q390 850 410 780 Q420 810 405 860 Q395 890 400 920" fill="#1B5E20" opacity="0.8"/>
+  <path d="M420 920 Q430 840 415 760 Q440 800 430 860 Q425 890 420 920" fill="#2E7D32" opacity="0.7"/>
+  <path d="M440 920 Q435 860 450 800 Q455 840 445 880 Q442 900 440 920" fill="#388E3C" opacity="0.75"/>
+  <path d="M1400 920 Q1390 830 1410 740 Q1420 790 1405 850 Q1395 890 1400 920" fill="#1B5E20" opacity="0.8"/>
+  <path d="M1420 925 Q1430 850 1415 780 Q1440 820 1430 870 Q1425 900 1420 925" fill="#2E7D32" opacity="0.7"/>
+  <!-- Coral -->
+  <ellipse cx="960" cy="940" rx="40" ry="20" fill="#E91E63" opacity="0.5"/>
+  <circle cx="950" cy="925" r="12" fill="#F06292" opacity="0.5"/>
+  <circle cx="970" cy="920" r="10" fill="#EC407A" opacity="0.5"/>
+  <circle cx="955" cy="912" r="8" fill="#F48FB1" opacity="0.5"/>
+</svg>

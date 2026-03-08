@@ -1,13 +1,39 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/aquarium.gd" id="1"]
 [ext_resource type="Shader" path="res://assets/shaders/water_caustics.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/tank_background.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bubble.svg" id="4"]
+
+[sub_resource type="ShaderMaterial" id="1"]
+shader = ExtResource("2")
+shader_parameter/caustic_speed = 0.5
+shader_parameter/caustic_intensity = 0.05
+shader_parameter/water_tint = Color(0.05, 0.15, 0.35, 0.12)
+shader_parameter/wave_scale = 8.0
+
+[sub_resource type="CanvasItemMaterial" id="2"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+
+[sub_resource type="ParticleProcessMaterial" id="3"]
+emission_shape = 3
+emission_box_extents = Vector3(900, 1, 1)
+direction = Vector3(0, -1, 0)
+spread = 10.0
+gravity = Vector3(0, -20, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_min = 0.5
+scale_max = 2.0
 
 [node name="Aquarium" type="Node2D"]
 script = ExtResource("1")
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(960, 540)
+texture = ExtResource("3")
 
 [node name="DecorationContainer" type="Node2D" parent="."]
 
@@ -16,9 +42,11 @@ position = Vector2(960, 540)
 [node name="ParticleContainer" type="Node2D" parent="."]
 
 [node name="BubbleSpawner" type="GPUParticles2D" parent="."]
-position = Vector2(960, 900)
-amount = 15
-lifetime = 6.0
+position = Vector2(960, 950)
+amount = 20
+process_material = SubResource("3")
+texture = ExtResource("4")
+lifetime = 8.0
 speed_scale = 0.5
 visibility_rect = Rect2(-960, -1080, 1920, 1080)
 
@@ -29,4 +57,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.1, 0.3, 0.6, 0.15)
+material = SubResource("1")
+color = Color(0.05, 0.15, 0.35, 0.12)

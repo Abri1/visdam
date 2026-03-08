@@ -28,10 +28,26 @@ var is_being_dragged: bool = false
 var hunger: float = 100.0
 var happiness: float = 100.0
 
+## Per-type swim characteristics
+var fish_profiles: Dictionary = {
+	"clownfish": {"speed": 45.0, "turn": 2.5, "curious": 0.7},
+	"blue_tang": {"speed": 65.0, "turn": 1.8, "curious": 0.4},
+	"goldfish": {"speed": 35.0, "turn": 3.0, "curious": 0.6},
+}
+var curiosity: float = 0.5  # Chance to follow cursor vs flee
+
 func _ready() -> void:
+	_apply_fish_profile()
 	_pick_new_target()
 	InputManager.left_clicked.connect(_on_screen_clicked)
 	InputManager.tap_glass.connect(_on_glass_tapped)
+
+func _apply_fish_profile() -> void:
+	if fish_profiles.has(fish_type):
+		var profile: Dictionary = fish_profiles[fish_type]
+		swim_speed = profile["speed"]
+		turn_speed = profile["turn"]
+		curiosity = profile["curious"]
 
 func _physics_process(delta: float) -> void:
 	if is_being_dragged:
@@ -120,7 +136,7 @@ func _on_screen_clicked(click_pos: Vector2) -> void:
 	# If clicked near this fish, it reacts
 	if position.distance_to(click_pos) < 80.0:
 		# Curious fish follow, shy fish flee
-		if randf() > 0.5:
+		if randf() < curiosity:
 			state = State.FOLLOWING_CURSOR
 			time_to_next_decision = 3.0
 		else:

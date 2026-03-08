@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="44" viewBox="0 0 64 44">
+  <!-- Body -->
+  <ellipse cx="26" cy="22" rx="20" ry="15" fill="#FF8F00"/>
+  <!-- Belly highlight -->
+  <ellipse cx="26" cy="26" rx="14" ry="8" fill="#FFB300" opacity="0.6"/>
+  <!-- Tail (flowy) -->
+  <path d="M46,22 Q56,8 64,6 Q58,22 64,38 Q56,36 46,22Z" fill="#FFA000" opacity="0.9"/>
+  <!-- Dorsal fin -->
+  <path d="M18 7 Q26 -1 34 7" fill="#FF8F00" opacity="0.8"/>
+  <!-- Eye -->
+  <circle cx="14" cy="18" r="5" fill="white"/>
+  <circle cx="13" cy="18" r="3" fill="#1a1a2e"/>
+  <circle cx="12" cy="17" r="1.2" fill="white"/>
+  <!-- Scales hint -->
+  <circle cx="22" cy="18" r="6" fill="none" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="30" cy="20" r="6" fill="none" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
+  <circle cx="26" cy="26" r="6" fill="none" stroke="#E65100" stroke-width="0.5" opacity="0.3"/>
+  <!-- Pectoral fin -->
+  <ellipse cx="22" cy="32" rx="7" ry="4" fill="#FFA000" opacity="0.7"/>
+  <!-- Mouth -->
+  <circle cx="7" cy="22" r="1.5" fill="#E65100" opacity="0.5"/>
+</svg>

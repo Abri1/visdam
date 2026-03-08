@@ -11,6 +11,13 @@ class_name Aquarium
 
 var food_scene: PackedScene = preload("res://scenes/food_particle.tscn")
 
+# Fish textures mapped by type
+var fish_textures: Dictionary = {
+	"clownfish": preload("res://assets/sprites/fish_clownfish.svg"),
+	"blue_tang": preload("res://assets/sprites/fish_blue_tang.svg"),
+	"goldfish": preload("res://assets/sprites/fish_goldfish.svg"),
+}
+
 func _ready() -> void:
 	InputManager.right_clicked.connect(_on_right_click)
 	InputManager.left_clicked.connect(_on_left_click)
@@ -27,13 +34,24 @@ func _load_aquarium_state() -> void:
 			Vector2(fish_data["x"], fish_data["y"]))
 
 func spawn_fish(type: String, fish_name: String, pos: Vector2) -> Fish:
-	# For now create a placeholder fish — will use proper scenes per type later
 	var fish_scene := preload("res://scenes/fish.tscn")
 	var fish: Fish = fish_scene.instantiate()
 	fish.fish_type = type
 	fish.fish_name = fish_name
 	fish.position = pos
 	fish_container.add_child(fish)
+
+	# Assign the correct texture for this fish type
+	if fish_textures.has(type):
+		var texture: Texture2D = fish_textures[type]
+		var frames := SpriteFrames.new()
+		frames.add_animation("swim")
+		frames.add_frame("swim", texture)
+		frames.set_animation_loop("swim", true)
+		fish.get_node("Sprite").sprite_frames = frames
+		fish.get_node("Sprite").play("swim")
+		fish.get_node("Shadow").texture = texture
+
 	return fish
 
 func _on_right_click(pos: Vector2) -> void:
