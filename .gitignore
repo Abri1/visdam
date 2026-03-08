@@ -1,0 +1,19 @@
+# Godot
+godot/.godot/
+godot/export/
+*.import
+*.translation
+
+# Blender
+blender/*.blend1
+blender/tmp/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
