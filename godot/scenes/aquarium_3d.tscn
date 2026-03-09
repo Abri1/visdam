@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/aquarium_3d.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/tank_environment.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/bubble_spawner.gd" id="4"]
+
+[node name="Aquarium" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.5)
+fov = 50.0
+script = ExtResource("2")
+
+[node name="FishContainer" type="Node3D" parent="."]
+
+[node name="DecorationContainer" type="Node3D" parent="."]
+
+[node name="FoodContainer" type="Node3D" parent="."]
+
+[node name="TankEnvironment" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="BubbleSpawner" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 4, 0)
+light_color = Color(0.6, 0.8, 1.0, 1)
+light_energy = 1.2
+shadow_enabled = true
+shadow_blur = 2.0
+
+[node name="TankTopLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 4, 0)
+light_color = Color(0.75, 0.88, 1.0, 1)
+light_energy = 2.2
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_blur = 2.0
+spot_range = 10.0
+spot_angle = 65.0
+spot_attenuation = 0.6
+
+[node name="CausticLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+light_color = Color(0.45, 0.7, 0.95, 1)
+light_energy = 0.7
+omni_range = 10.0
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
+light_color = Color(0.25, 0.45, 0.65, 1)
+light_energy = 0.35
+omni_range = 8.0
+
+[node name="RimLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, -1, 2)
+light_color = Color(0.2, 0.35, 0.55, 1)
+light_energy = 0.25
+omni_range = 6.0

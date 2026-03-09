@@ -1,18 +1,22 @@
 extends Node
 
-## Central game manager — handles enclosure state, performance, and global settings.
+## Central game manager — handles app mode, active tank, performance.
 
-signal enclosure_changed(enclosure_name: String)
 signal performance_mode_changed(mode: int)
+signal tank_switched(tank_id: String)
+signal mode_changed(app_mode: String)
 
 enum PerformanceMode { FULL, REDUCED, MINIMAL }
 
-var current_enclosure: String = "aquarium"
+var app_mode: String = "app"  # "app" or "wallpaper"
+var current_tank_id: String = ""
 var performance_mode: PerformanceMode = PerformanceMode.FULL
 var is_fullscreen_app_active: bool = false
 var is_on_battery: bool = false
 
-# Performance settings per mode
+# Reference to the active aquarium instance (set by editor or wallpaper view)
+var active_aquarium: Node = null
+
 var target_fps: Dictionary = {
 	PerformanceMode.FULL: 60,
 	PerformanceMode.REDUCED: 30,
@@ -24,14 +28,21 @@ func _ready() -> void:
 	_apply_performance_settings()
 
 func _process(_delta: float) -> void:
-	# Periodically check if a fullscreen app is running
-	# Reduced frequency check — every 2 seconds
 	if Engine.get_process_frames() % 120 == 0:
 		_check_fullscreen_apps()
 
+func is_wallpaper_mode() -> bool:
+	return app_mode == "wallpaper"
+
+func set_app_mode(mode: String) -> void:
+	app_mode = mode
+	mode_changed.emit(mode)
+
+func switch_tank(tank_id: String) -> void:
+	current_tank_id = tank_id
+	tank_switched.emit(tank_id)
+
 func _detect_performance_mode() -> void:
-	# Check battery status on laptops
-	# For now default to full — we'll add OS-level checks later
 	performance_mode = PerformanceMode.FULL
 
 func _apply_performance_settings() -> void:
@@ -43,10 +54,4 @@ func set_performance_mode(mode: PerformanceMode) -> void:
 	_apply_performance_settings()
 
 func _check_fullscreen_apps() -> void:
-	# TODO: Use Windows API to detect fullscreen apps
-	# When detected, switch to MINIMAL or pause rendering
 	pass
-
-func switch_enclosure(enclosure_name: String) -> void:
-	current_enclosure = enclosure_name
-	enclosure_changed.emit(enclosure_name)
