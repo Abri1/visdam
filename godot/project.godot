@@ -41,5 +41,5 @@ window/size/viewport_height=720
 [rendering]
 
 anti_aliasing/quality/msaa_3d=3
-anti_aliasing/quality/use_taa=true
 environment/defaults/default_clear_color=Color(0.02, 0.08, 0.18, 1)
+anti_aliasing/quality/use_taa=true

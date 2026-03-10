@@ -61,10 +61,25 @@ func load_placed_decorations(decorations: Array) -> void:
 				if scene:
 					dec.get_node("Mesh").visible = false
 					var model = scene.instantiate()
-					model.scale = Vector3.ONE * scl
-					model.rotation.y = rot
-					dec.add_child(model)
-					_play_decoration_animation(model)
+					# If a specific mesh node is requested, extract just that node
+					var mesh_node_name: String = data.get("mesh_node", "")
+					if mesh_node_name != "":
+						var target = model.find_child(mesh_node_name, true, false)
+						if target:
+							var extracted = target.duplicate()
+							extracted.scale = Vector3.ONE * scl
+							extracted.rotation.y = rot
+							dec.add_child(extracted)
+							model.queue_free()
+						else:
+							model.scale = Vector3.ONE * scl
+							model.rotation.y = rot
+							dec.add_child(model)
+					else:
+						model.scale = Vector3.ONE * scl
+						model.rotation.y = rot
+						dec.add_child(model)
+					_play_decoration_animation(dec)
 	else:
 		_spawn_default_decorations()
 
@@ -83,6 +98,7 @@ func _spawn_default_decorations() -> void:
 		if scene == null:
 			continue
 		var scl: float = catalog.get("scale", 0.5)
+		var mesh_node_name: String = catalog.get("mesh_node", "")
 		# Place 2-3 of each at random positions
 		var count = randi_range(2, 3)
 		for i in count:
@@ -92,7 +108,7 @@ func _spawn_default_decorations() -> void:
 				randf_range(-2.0, 0.0)
 			)
 			var rot = randf_range(0.0, TAU)
-			_place_glb_decoration(dec_id, pos, scene, scl, rot, model_path)
+			_place_glb_decoration(dec_id, pos, scene, scl, rot, model_path, mesh_node_name)
 
 # ──────────────────────────── Tank frame ────────────────────────────
 
@@ -181,6 +197,10 @@ func _create_sand() -> void:
 		sand_model.position = Vector3(0, -1.8, 0)
 		sand_model.scale = Vector3(1.0, 1.0, 1.0)
 		add_child(sand_model)
+		# Apply new PBR sand texture to all MeshInstance3D children
+		var sand_mat = _make_sand_material()
+		for child in sand_model.find_children("*", "MeshInstance3D", true):
+			child.material_override = sand_mat
 	else:
 		# Fallback: flat plane with PBR textures
 		var sand = MeshInstance3D.new()
@@ -189,30 +209,38 @@ func _create_sand() -> void:
 		sand.mesh = sand_mesh
 		sand.position = Vector3(0, -1.8, 0)
 
-		var sand_mat = StandardMaterial3D.new()
-		var color_tex = load("res://assets/textures/sand/Ground054_2K-PNG_Color.png")
-		var normal_tex = load("res://assets/textures/sand/Ground054_2K-PNG_NormalGL.png")
-		var rough_tex = load("res://assets/textures/sand/Ground054_2K-PNG_Roughness.png")
-		var ao_tex = load("res://assets/textures/sand/Ground054_2K-PNG_AmbientOcclusion.png")
-
-		if color_tex:
-			sand_mat.albedo_texture = color_tex
-		else:
-			sand_mat.albedo_color = Color(0.55, 0.48, 0.37)
-		if normal_tex:
-			sand_mat.normal_enabled = true
-			sand_mat.normal_texture = normal_tex
-		if rough_tex:
-			sand_mat.roughness_texture = rough_tex
-		else:
-			sand_mat.roughness = 0.95
-		if ao_tex:
-			sand_mat.ao_enabled = true
-			sand_mat.ao_texture = ao_tex
-
-		sand_mat.uv1_scale = Vector3(3, 3, 1)
-		sand.material_override = sand_mat
+		sand.material_override = _make_sand_material()
 		add_child(sand)
+
+func _load_img_tex(abs_path: String) -> ImageTexture:
+	var img := Image.new()
+	if img.load(abs_path) == OK:
+		return ImageTexture.create_from_image(img)
+	return null
+
+func _make_sand_material() -> StandardMaterial3D:
+	var base := ProjectSettings.globalize_path("res://assets/textures/sand/")
+	var mat := StandardMaterial3D.new()
+	var color_tex  := _load_img_tex(base + "Ground093A_2K-JPG_Color.jpg")
+	var normal_tex := _load_img_tex(base + "Ground093A_2K-JPG_NormalGL.jpg")
+	var rough_tex  := _load_img_tex(base + "Ground093A_2K-JPG_Roughness.jpg")
+	var ao_tex     := _load_img_tex(base + "Ground093A_2K-JPG_AmbientOcclusion.jpg")
+	if color_tex:
+		mat.albedo_texture = color_tex
+	else:
+		mat.albedo_color = Color(0.55, 0.48, 0.37)
+	if normal_tex:
+		mat.normal_enabled = true
+		mat.normal_texture = normal_tex
+	if rough_tex:
+		mat.roughness_texture = rough_tex
+	else:
+		mat.roughness = 0.95
+	if ao_tex:
+		mat.ao_enabled = true
+		mat.ao_texture = ao_tex
+	mat.uv1_scale = Vector3(4, 4, 1)
+	return mat
 
 # ──────────────────────────── Water effects ────────────────────────────
 
@@ -363,14 +391,27 @@ func _create_world_environment() -> void:
 
 # ──────────────────────────── Decorations ────────────────────────────
 
-func _place_glb_decoration(type: String, pos: Vector3, scene: PackedScene, scl: float, rot: float, model_path: String) -> void:
+func _place_glb_decoration(type: String, pos: Vector3, scene: PackedScene, scl: float, rot: float, model_path: String, mesh_node_name: String = "") -> void:
 	var dec = _create_decoration(type, pos)
 	dec.get_node("Mesh").visible = false
 	var model = scene.instantiate()
-	model.scale = Vector3.ONE * scl
-	model.rotation.y = rot
-	dec.add_child(model)
-	_play_decoration_animation(model)
+	if mesh_node_name != "":
+		var target = model.find_child(mesh_node_name, true, false)
+		if target:
+			var extracted = target.duplicate()
+			extracted.scale = Vector3.ONE * scl
+			extracted.rotation.y = rot
+			dec.add_child(extracted)
+			model.queue_free()
+		else:
+			model.scale = Vector3.ONE * scl
+			model.rotation.y = rot
+			dec.add_child(model)
+	else:
+		model.scale = Vector3.ONE * scl
+		model.rotation.y = rot
+		dec.add_child(model)
+	_play_decoration_animation(dec)
 	dec.set_meta("model_path", model_path)
 	dec.set_meta("model_scale", scl)
 	dec.set_meta("model_rot", rot)

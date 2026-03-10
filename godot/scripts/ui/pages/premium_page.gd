@@ -1,6 +1,6 @@
 extends Control
 
-## Premium page — exclusive items and coin top-up.
+## Premium page — coin packs and exclusive items. Glass-themed cards.
 
 var current_tab: String = "coins"
 
@@ -28,13 +28,13 @@ func _build_ui() -> void:
 
 func _build_tab_bar(parent: VBoxContainer) -> void:
 	var bar = PanelContainer.new()
-	bar.custom_minimum_size = Vector2(0, 48)
+	bar.custom_minimum_size = Vector2(0, 52)
 	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.03, 0.05, 0.09)
-	style.border_color = Color(0.1, 0.18, 0.3, 0.4)
+	style.bg_color = UITheme.BG_SURFACE
+	style.border_color = UITheme.BORDER_SUBTLE
 	style.border_width_bottom = 1
-	style.content_margin_left = 16.0
-	style.content_margin_right = 16.0
+	style.content_margin_left = 20.0
+	style.content_margin_right = 20.0
 	bar.add_theme_stylebox_override("panel", style)
 	parent.add_child(bar)
 
@@ -46,29 +46,8 @@ func _build_tab_bar(parent: VBoxContainer) -> void:
 	_add_tab(hbox, "Premium Items", "premium")
 
 func _add_tab(parent: HBoxContainer, text: String, tab_id: String) -> void:
-	var active = (tab_id == current_tab)
-	var btn = Button.new()
-	btn.text = text
-	btn.custom_minimum_size = Vector2(110, 36)
-	btn.add_theme_font_size_override("font_size", 12)
-	btn.mouse_filter = Control.MOUSE_FILTER_STOP
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.1, 0.18, 0.3) if active else Color(0.04, 0.07, 0.12, 0.0)
-	style.corner_radius_top_left = 6
-	style.corner_radius_top_right = 6
-	style.corner_radius_bottom_left = 6
-	style.corner_radius_bottom_right = 6
-	if active:
-		style.border_width_bottom = 2
-		style.border_color = Color(0.8, 0.6, 0.2)
-	btn.add_theme_stylebox_override("normal", style)
-	var hover = style.duplicate()
-	hover.bg_color = Color(0.08, 0.14, 0.24)
-	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_color_override("font_color", UITheme.TEXT_GOLD if active else UITheme.TEXT_SECONDARY)
-
+	var accent = Color(0.85, 0.65, 0.2) # Gold accent for premium
+	var btn = UITheme.make_tab_button(text, tab_id == current_tab, accent)
 	btn.pressed.connect(func(): current_tab = tab_id; _build_ui())
 	parent.add_child(btn)
 
@@ -84,10 +63,10 @@ func _build_content(parent: VBoxContainer) -> void:
 
 	var margin = MarginContainer.new()
 	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 20)
-	margin.add_theme_constant_override("margin_bottom", 20)
+	margin.add_theme_constant_override("margin_left", 28)
+	margin.add_theme_constant_override("margin_right", 28)
+	margin.add_theme_constant_override("margin_top", 24)
+	margin.add_theme_constant_override("margin_bottom", 24)
 	scroll.add_child(margin)
 
 	if current_tab == "coins":
@@ -97,12 +76,12 @@ func _build_content(parent: VBoxContainer) -> void:
 
 func _build_coin_packs(parent: MarginContainer) -> void:
 	var vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
+	vbox.add_theme_constant_override("separation", 20)
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(vbox)
 
-	vbox.add_child(UITheme.make_heading("Coin Packs", 20))
-	vbox.add_child(UITheme.make_label("Top up your coins to unlock more fish and decorations", 12, UITheme.TEXT_SECONDARY))
+	vbox.add_child(UITheme.make_heading("Coin Packs", 22))
+	vbox.add_child(UITheme.make_label("Top up your coins to unlock more fish and decorations", 13, UITheme.TEXT_SECONDARY))
 
 	var grid = GridContainer.new()
 	grid.columns = 3
@@ -112,37 +91,47 @@ func _build_coin_packs(parent: MarginContainer) -> void:
 	vbox.add_child(grid)
 
 	var packs = [
-		{"name": "Starter", "coins": 100, "bonus": "", "color": Color(0.15, 0.3, 0.5)},
-		{"name": "Explorer", "coins": 300, "bonus": "+50 bonus", "color": Color(0.2, 0.35, 0.55)},
-		{"name": "Collector", "coins": 500, "bonus": "+150 bonus", "color": Color(0.25, 0.4, 0.6)},
-		{"name": "Aquarist", "coins": 1000, "bonus": "+400 bonus", "color": Color(0.35, 0.25, 0.5)},
-		{"name": "Marine Master", "coins": 2500, "bonus": "+1200 bonus", "color": Color(0.5, 0.35, 0.15)},
-		{"name": "Ocean King", "coins": 5000, "bonus": "+3000 bonus", "color": Color(0.6, 0.45, 0.1)},
+		{"name": "Starter", "coins": 100, "bonus": "", "color": Color(0.12, 0.25, 0.45)},
+		{"name": "Explorer", "coins": 300, "bonus": "+50 bonus", "color": Color(0.15, 0.3, 0.5)},
+		{"name": "Collector", "coins": 500, "bonus": "+150 bonus", "color": Color(0.18, 0.35, 0.55)},
+		{"name": "Aquarist", "coins": 1000, "bonus": "+400 bonus", "color": Color(0.28, 0.2, 0.45)},
+		{"name": "Marine Master", "coins": 2500, "bonus": "+1200 bonus", "color": Color(0.4, 0.28, 0.12)},
+		{"name": "Ocean King", "coins": 5000, "bonus": "+3000 bonus", "color": Color(0.5, 0.38, 0.08)},
 	]
 
 	for pack in packs:
 		var card = PanelContainer.new()
-		card.custom_minimum_size = Vector2(240, 180)
-		var card_style = UITheme.make_panel_style(pack["color"].darkened(0.6), pack["color"].darkened(0.2), 10)
-		card_style.border_width_left = 2
-		card_style.border_width_right = 2
+		card.custom_minimum_size = Vector2(240, 190)
+
+		# Glass panel with pack color tint
+		var card_style = UITheme.make_glass_panel(pack["color"].darkened(0.65), 12)
+		card_style.border_color = pack["color"].lightened(0.1)
+		card_style.border_color.a = 0.3
 		card_style.border_width_top = 2
-		card_style.border_width_bottom = 2
 		card.add_theme_stylebox_override("panel", card_style)
 
+		# Hover glow
+		var hover_style = card_style.duplicate()
+		hover_style.border_color = pack["color"].lightened(0.25)
+		hover_style.border_color.a = 0.45
+		hover_style.shadow_color = Color(pack["color"].r, pack["color"].g, pack["color"].b, 0.2)
+		hover_style.shadow_size = 10
+		card.mouse_entered.connect(func(): card.add_theme_stylebox_override("panel", hover_style))
+		card.mouse_exited.connect(func(): card.add_theme_stylebox_override("panel", card_style))
+
 		var cvbox = VBoxContainer.new()
-		cvbox.add_theme_constant_override("separation", 8)
+		cvbox.add_theme_constant_override("separation", 10)
 		cvbox.alignment = BoxContainer.ALIGNMENT_CENTER
 		card.add_child(cvbox)
 
 		cvbox.add_child(UITheme.make_heading(pack["name"], 16))
 
-		var coins_lbl = UITheme.make_label(str(pack["coins"]) + " Coins", 22, UITheme.TEXT_GOLD)
+		var coins_lbl = UITheme.make_label(str(pack["coins"]) + " Coins", 24, UITheme.TEXT_GOLD)
 		coins_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cvbox.add_child(coins_lbl)
 
 		if pack["bonus"] != "":
-			var bonus = UITheme.make_label(pack["bonus"], 11, Color(0.4, 0.8, 0.4))
+			var bonus = UITheme.make_label(pack["bonus"], 11, UITheme.TEXT_SUCCESS)
 			bonus.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			cvbox.add_child(bonus)
 
@@ -151,18 +140,16 @@ func _build_coin_packs(parent: MarginContainer) -> void:
 		cvbox.add_child(sp)
 
 		var total_coins: int = pack["coins"]
-		# Parse bonus
 		if pack["bonus"] != "":
 			var bonus_str: String = pack["bonus"].replace("+", "").replace(" bonus", "").strip_edges()
 			if bonus_str.is_valid_int():
 				total_coins += bonus_str.to_int()
 
-		var btn = UITheme.make_button("Get Coins", pack["color"], 36)
+		var btn = UITheme.make_button("Get Coins", pack["color"], 38)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.pressed.connect(func():
 			SaveManager.add_coins(total_coins)
 			_build_ui()
-			# Update nav bar coins
 			var app_ui = get_parent().get_parent()
 			if app_ui and app_ui.has_method("_update_coins"):
 				app_ui._update_coins()
@@ -173,18 +160,17 @@ func _build_coin_packs(parent: MarginContainer) -> void:
 
 func _build_premium_items(parent: MarginContainer) -> void:
 	var vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 16)
+	vbox.add_theme_constant_override("separation", 20)
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(vbox)
 
-	vbox.add_child(UITheme.make_heading("Premium Items", 20))
-	vbox.add_child(UITheme.make_label("Exclusive items coming soon!", 14, UITheme.TEXT_SECONDARY))
+	vbox.add_child(UITheme.make_heading("Premium Items", 22))
+	vbox.add_child(UITheme.make_label("Exclusive items coming soon", 13, UITheme.TEXT_SECONDARY))
 
-	# Placeholder
+	# Placeholder — glass panel
 	var placeholder = PanelContainer.new()
 	placeholder.custom_minimum_size = Vector2(0, 200)
-	var pstyle = UITheme.make_panel_style(Color(0.04, 0.07, 0.12), Color(0.15, 0.25, 0.4, 0.3), 10)
-	placeholder.add_theme_stylebox_override("panel", pstyle)
+	placeholder.add_theme_stylebox_override("panel", UITheme.make_glass_panel(UITheme.BG_ELEVATED, 12))
 	vbox.add_child(placeholder)
 
 	var center = CenterContainer.new()
@@ -193,13 +179,14 @@ func _build_premium_items(parent: MarginContainer) -> void:
 	placeholder.add_child(center)
 
 	var coming = VBoxContainer.new()
-	coming.add_theme_constant_override("separation", 8)
+	coming.add_theme_constant_override("separation", 10)
 	center.add_child(coming)
 
-	var icon = UITheme.make_label("Coming Soon", 18, UITheme.TEXT_GOLD)
-	icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	coming.add_child(icon)
+	var title = UITheme.make_heading("Coming Soon", 18)
+	title.add_theme_color_override("font_color", UITheme.TEXT_GOLD)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	coming.add_child(title)
 
-	var desc = UITheme.make_label("Premium fish, rare decorations, and exclusive tank themes", 12, UITheme.TEXT_MUTED)
+	var desc = UITheme.make_label("Premium fish, rare decorations, and exclusive tank themes", 13, UITheme.TEXT_MUTED)
 	desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	coming.add_child(desc)

@@ -4,6 +4,9 @@ godot/export/
 *.import
 *.translation
 
+# Licensed/purchased assets — do not distribute
+godot/assets/models/aquarium_asset/
+
 # Blender
 blender/*.blend1
 blender/tmp/
